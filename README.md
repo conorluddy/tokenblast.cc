@@ -4,7 +4,7 @@ Interactive config generator for [Claude Code](https://docs.anthropic.com/en/doc
 
 **[www.tokenblast.cc](https://www.tokenblast.cc)**
 
-Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
+Generated from Claude Code **v2.1.337** — 1080 flags across 18 categories.
 
 ## Authentication & Identity
 
@@ -45,6 +45,7 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_SDK_HAS_HOST_AUTH_REFRESH` | text | Signals that the embedding SDK provides a host auth token refresh callback. |
 | `CLAUDE_CODE_SDK_HAS_SESSIONS_OAUTH_REFRESH` | text | — |
 | `CLAUDE_CODE_SESSION_ACCESS_TOKEN` | text | Provides a session-scoped access token used by remote/bridge entrypoints instead of OAuth. |
+| `CLAUDE_CODE_SESSION_IDENTITY_TOKEN` 🆕 | text | — |
 | `CLAUDE_CODE_SESSIONS_OAUTH_TOKEN` | text | — |
 | `CLAUDE_CODE_SKIP_ANTHROPIC_GOOGLE_CLOUD_AUTH` | boolean | Disables automatic Google Cloud credential lookup for Anthropic-on-Vertex requests. |
 | `CLAUDE_CODE_SLACK_TAG_TOKEN` | text | — |
@@ -64,6 +65,7 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_COORDINATOR_PROPAGATE_NESTED_MEMORY` | text | Propagates nested CLAUDE.md files loaded by subagents into the coordinator's context. |
 | `CLAUDE_CODE_DISABLE_AUTO_MEMORY` | boolean | Disables automatic memory reads and writes, removing memory content from each turn's context. |
 | `CLAUDE_CODE_DISABLE_AWAITING_USER_IDLE` | boolean | — |
+| `CLAUDE_CODE_DISABLE_BOOT_IDLE_REPORT` 🆕 | boolean | — |
 | `CLAUDE_CODE_DISABLE_CLAUDE_MDS` | boolean | Strips all CLAUDE.md file content from the system prompt entirely. |
 | `CLAUDE_CODE_DISABLE_DEFERRED_TOOL_RESUME` | boolean | — |
 | `CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS` | boolean | Strips built-in git workflow instructions from the system prompt. |
@@ -84,7 +86,7 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_IDLE_THRESHOLD_MINUTES` | number | Controls the inactivity window (in minutes) before idle-state detection fires. Default 75. |
 | `CLAUDE_CODE_IDLE_TOKEN_THRESHOLD` | number | Sets the minimum context token count required before idle-state detection activates. Default 100000. |
 | `CLAUDE_CODE_INCLUDE_PARTIAL_MESSAGES` | boolean | Includes incomplete in-flight messages in the context window during streaming. |
-| `CLAUDE_CODE_KEEP_AGENT_MEMORY` 🆕 | text | — |
+| `CLAUDE_CODE_KEEP_AGENT_MEMORY` | text | — |
 | `CLAUDE_CODE_MAX_CONTEXT_TOKENS` | number | Overrides the model context window size, active only when DISABLE_COMPACT is also set. |
 | `CLAUDE_CODE_MCP_MEMORY_CGROUP` | text | — |
 | `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT` | number | Caps silent MCP tool runtime in milliseconds; 0 disables the timeout. |
@@ -98,6 +100,7 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_REMOTE_MEMORY_DIR` | text | Redirects memory and session storage to an alternative directory for remote deployments. |
 | `CLAUDE_CODE_REMOTE_TOOLS_HOST_IDLE_RELEASE_MINUTES` | text | — |
 | `CLAUDE_CODE_RESUME_CACHE_WARM` | text | — |
+| `CLAUDE_CODE_RESUME_FILES_KEPT` 🆕 | text | — |
 | `CLAUDE_CODE_RESUME_FROM_SESSION` | text | Hydrates conversation context from a specific prior session ID via the Sessions API. |
 | `CLAUDE_CODE_RESUME_HINT_COMMAND` | text | — |
 | `CLAUDE_CODE_RESUME_INTERRUPTED_TURN` | boolean | Automatically resumes an interrupted turn by re-injecting its message content. |
@@ -226,7 +229,7 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_MODEL_CATALOG_URL` | text | — |
 | `CLAUDE_CODE_MODEL_NOBODY_CHOSE` | text | — |
 | `CLAUDE_CODE_NO_MODEL_FALLBACK` | text | Blocks automatic fallback to alternate models during outages or compaction. |
-| `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` 🆕 | number | — |
+| `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` | number | — |
 | `CLAUDE_CODE_RUNNER_MODEL_SOCKET` | text | — |
 | `CLAUDE_CODE_SKIP_MODEL_ACCESS_MEMORY` | boolean | — |
 | `CLAUDE_CODE_SUBAGENT_CACHE_EVICT` | text | Forces prompt-cache eviction for completed subagent transcripts. |
@@ -235,7 +238,7 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_SUBAGENT_HISTORY` | text | — |
 | `CLAUDE_CODE_SUBAGENT_MODEL` | select | Overrides the model used for all subagent Task calls; set to 'haiku' or 'sonnet' to reduce cost. |
 | `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` | text | — |
-| `CLAUDE_CODE_SUBAGENT_NO_SMALL_MODELS` 🆕 | text | — |
+| `CLAUDE_CODE_SUBAGENT_NO_SMALL_MODELS` | text | — |
 | `CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL` | number | — |
 | `CLAUDE_CODE_SUBAGENT_PROMPT_SNAPSHOT` | text | — |
 | `CLAUDE_CODE_THINKING_DISPLAY_UPDATES` | text | — |
@@ -472,6 +475,7 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_REMOTE_SETTINGS_POLL_MS` | number | Controls polling interval in milliseconds for remote-settings refresh. |
 | `CLAUDE_CODE_REMOTE_STALL_CHECK_INTERVAL_MS` | number | — |
 | `CLAUDE_CODE_REMOTE_TOOLS_ASK_SEATS` | text | — |
+| `CLAUDE_CODE_REMOTE_TOOLS_CALLER_SESSIONS_MAXE` 🆕 | text | — |
 | `CLAUDE_CODE_REMOTE_TOOLS_DESKTOP_APP_HOST` | text | — |
 | `CLAUDE_CODE_REMOTE_TOOLS_FORWARD` | text | — |
 | `CLAUDE_CODE_REMOTE_TOOLS_HOST_ALLOWS_UNATTENDED` | text | — |
@@ -498,6 +502,7 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 
 | Flag | Type | Description |
 |------|------|-------------|
+| `CLAUDE_CODE_ENDPOINT_SERVES_WEB_SEARCH` 🆕 | text | — |
 | `CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS` | number | Caps the token output from file-read operations. Default 25,000. |
 | `CLAUDE_CODE_FILE_READ_MAX_PDF_PAGES_PER_MESSAGE` | number | — |
 | `CLAUDE_CODE_FILE_READ_MAX_PDF_PAGES_PER_TURN` | number | — |
@@ -556,7 +561,9 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_BASE_REF` | text | Sets the git ref used as the merge-base for diff and PR review operations. |
 | `CLAUDE_CODE_BASE_REFS` | text | Provides a map of repo-path → base-ref pairs for multi-checkout diff operations. |
 | `CLAUDE_CODE_COWORK_FRAME_ARTIFACTS` | text | — |
-| `CLAUDE_CODE_COWORK_SAVE_CARDS` 🆕 | text | — |
+| `CLAUDE_CODE_COWORK_GUEST_WRITES_CONFIG` 🆕 | text | — |
+| `CLAUDE_CODE_COWORK_MARKS_DISPATCH_SENDS` 🆕 | text | — |
+| `CLAUDE_CODE_COWORK_SAVE_CARDS` | text | — |
 | `CLAUDE_CODE_IS_COWORK` | boolean | Enables cowork collaboration mode, triggering eager cache flushes and shared settings. |
 | `CLAUDE_CODE_SSE_PORT` | number | Pins the IDE SSE port used for auto-connecting to a running editor extension. |
 | `CLAUDE_CODE_TEAM_TEARDOWN_PARK_TIMEOUT_MS` | number | Caps how long team teardown waits for parked teammates; default ten seconds. |
@@ -588,7 +595,7 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_OTEL_FLUSH_TIMEOUT_MS` | number | Caps the time allotted for OpenTelemetry to flush all spans before process exit. Default 5,000ms. |
 | `CLAUDE_CODE_OTEL_HEADERS_HELPER_DEBOUNCE_MS` | number | Sets the debounce window for re-executing the OTel headers helper script. |
 | `CLAUDE_CODE_OTEL_SHUTDOWN_TIMEOUT_MS` | number | Caps the time allotted for graceful OpenTelemetry provider shutdown. Default 2,000ms. |
-| `CLAUDE_CODE_SPEND_TAGS` 🆕 | text | — |
+| `CLAUDE_CODE_SPEND_TAGS` | text | — |
 | `CLAUDE_CODE_TAGS` | text | Attaches arbitrary tag strings to the session metadata sent with each API request. |
 
 ## Terminal Multiplexer
@@ -663,12 +670,9 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_ARTIFACT_PATH_PIN` | text | — |
 | `CLAUDE_CODE_ARTIFACT_PIN` | text | — |
 | `CLAUDE_CODE_ARTIFACT_PRESENCE` | text | — |
-| `CLAUDE_CODE_ARTIFACT_PREVIEW` | text | — |
-| `CLAUDE_CODE_ARTIFACT_PREVIEW_EMULATOR` | text | — |
 | `CLAUDE_CODE_ARTIFACT_PUBLISH_EDITS` | text | — |
 | `CLAUDE_CODE_ARTIFACT_QUICKSTART` | text | — |
 | `CLAUDE_CODE_ARTIFACT_REPL` | text | — |
-| `CLAUDE_CODE_ARTIFACT_ROOM` | text | — |
 | `CLAUDE_CODE_ARTIFACT_SHARE` | text | — |
 | `CLAUDE_CODE_ARTIFACT_SHARE_PROBE_REUSE_MS` | number | — |
 | `CLAUDE_CODE_ARTIFACT_START_KIT` | text | — |
@@ -777,6 +781,7 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_DESKTOP_WORKFLOW_LIMIT_WAIT` | text | — |
 | `CLAUDE_CODE_DEV_RAW_CHANGELOG_URL` | text | Overrides the raw changelog URL fetched at startup, pointing to a dev endpoint. |
 | `CLAUDE_CODE_DIFF_COPY_ROOT` | text | — |
+| `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG` 🆕 | boolean | — |
 | `CLAUDE_CODE_DISABLE_ADMIN_ENV_UNION` | boolean | — |
 | `CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES` | boolean | — |
 | `CLAUDE_CODE_DISABLE_AGENT_VIEW` | boolean | Disables the agent view including background daemon and /background command. |
@@ -825,12 +830,14 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_DISABLE_SHIP` | boolean | — |
 | `CLAUDE_CODE_DISABLE_STARTUP_WORK_GATE` | boolean | — |
 | `CLAUDE_CODE_DISABLE_STOP_OF_HELD_MESSAGES` | boolean | — |
+| `CLAUDE_CODE_DISABLE_STREAM_DAMAGE_CHECK` 🆕 | boolean | — |
 | `CLAUDE_CODE_DISABLE_STRUCTURED_OUTPUTS` | boolean | — |
 | `CLAUDE_CODE_DISABLE_SUBSTITUTION_RM_PROMPT` | boolean | — |
 | `CLAUDE_CODE_DISABLE_TRANSCRIPT_READ_AHEAD` | boolean | — |
 | `CLAUDE_CODE_DISABLE_TURN_HANDOFF` | boolean | — |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | boolean | — |
 | `CLAUDE_CODE_DISABLE_ULTRATHINK` | boolean | — |
+| `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR` 🆕 | boolean | — |
 | `CLAUDE_CODE_DISABLE_VITALS_EMITTER` | boolean | — |
 | `CLAUDE_CODE_DISABLE_WEB_FETCH` | boolean | — |
 | `CLAUDE_CODE_DISABLE_WORKFLOWS` | boolean | Disables the Workflows feature entirely, removing workflow instructions from the system prompt. |
@@ -853,7 +860,7 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_END_` | text | — |
 | `CLAUDE_CODE_EVAL_ALLOW_ARTIFACT_PUBLISH` | text | — |
 | `CLAUDE_CODE_EVAL_ARTIFACT_STUB_DIR` | text | — |
-| `CLAUDE_CODE_EVAL_AWAIT_SETTINGS` 🆕 | text | — |
+| `CLAUDE_CODE_EVAL_AWAIT_SETTINGS` | text | — |
 | `CLAUDE_CODE_EVAL_CONFINED` | text | — |
 | `CLAUDE_CODE_EVAL_INTERVIEW_SESSION` | text | — |
 | `CLAUDE_CODE_EVAL_MOCKED_TOOLS` | text | — |
@@ -870,7 +877,7 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_FETCH_PERSONAL_CLOUD_CONFIGURATION` | text | — |
 | `CLAUDE_CODE_FIZZY_GROVE` | text | — |
 | `CLAUDE_CODE_FLAG_FETCH_WAIT_MS` | number | — |
-| `CLAUDE_CODE_FLAG_SURFACE` 🆕 | text | — |
+| `CLAUDE_CODE_FLAG_SURFACE` | text | — |
 | `CLAUDE_CODE_FLEET_PAST_SESSIONS` | text | Enables past-session history in the fleet sessions view. |
 | `CLAUDE_CODE_FOOTER_INDICATOR` | text | — |
 | `CLAUDE_CODE_FORCE_BRIDGE` | boolean | Forces the REPL bridge transport path regardless of environment detection. |
@@ -915,6 +922,7 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_HOST_CHECKED_FOLDER` | text | — |
 | `CLAUDE_CODE_HOST_CREDS_FILE` | text | Points to a host-supplied credentials file for provider auth. |
 | `CLAUDE_CODE_HOST_GATEWAY_LINEAGE` | text | — |
+| `CLAUDE_CODE_HOST_HONORS_DEFAULT_TO_NO_IN_DIFF` 🆕 | text | — |
 | `CLAUDE_CODE_HOST_HYBRID_ORGANIZATION_UUID` | text | — |
 | `CLAUDE_CODE_HOST_KEEPS_ROUTE` | text | — |
 | `CLAUDE_CODE_HOST_KEPT_ENV` | text | — |
@@ -929,7 +937,7 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_HOST_SHOWS_CONNECTION_NOTICE` | text | — |
 | `CLAUDE_CODE_HOST_SKILL_CATALOG` | text | — |
 | `CLAUDE_CODE_HOST_STARTED_AHEAD` | text | — |
-| `CLAUDE_CODE_HOST_STARTED_TO_SIGN_IN` 🆕 | text | — |
+| `CLAUDE_CODE_HOST_STARTED_TO_SIGN_IN` | text | — |
 | `CLAUDE_CODE_HOST_WORKTREE` | text | — |
 | `CLAUDE_CODE_HOST_WORKTREE_FENCE` | text | — |
 | `CLAUDE_CODE_HOSTED_DESKTOP` | text | — |
@@ -943,7 +951,7 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_INSTALLED_VIA_NPM_WRAPPER` | text | — |
 | `CLAUDE_CODE_INVOKED_SKILLS` | text | Internal runtime register tracking which skills have fired and their per-invoke costs. |
 | `CLAUDE_CODE_JIT_POLICY_AFTER_STARTUP` | text | — |
-| `CLAUDE_CODE_JOYFUL_DOVE` 🆕 | text | — |
+| `CLAUDE_CODE_JOYFUL_DOVE` | text | — |
 | `CLAUDE_CODE_JUNIPER_SUNDIAL` | text | Overrides how many turns occur between periodic maintenance cycles. |
 | `CLAUDE_CODE_KB_COHESION_FIXES` | text | Enables cohesion patches for knowledge-base content injected into the system prompt. |
 | `CLAUDE_CODE_KEEP_LAUNCH_SIGN_IN` | text | — |
@@ -953,7 +961,7 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_LAZY_WORKTREE` | text | — |
 | `CLAUDE_CODE_LEGACY_BUNDLE` | text | — |
 | `CLAUDE_CODE_LINKED_SPINDLE` | text | — |
-| `CLAUDE_CODE_LOOKING_GLASS` 🆕 | text | — |
+| `CLAUDE_CODE_LOOKING_GLASS` | text | — |
 | `CLAUDE_CODE_LOOP_KEEPALIVE` | text | Enables keepalive pings in the autonomous loop to prevent idle-timeout disconnection. |
 | `CLAUDE_CODE_LOOP_PERSISTENT` | text | Enables persistent autonomous loop mode, continuing across blocked decisions. |
 | `CLAUDE_CODE_MAIN_REPLY_HOLD_MS` | number | — |
@@ -961,8 +969,8 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_MANAGED_SETTINGS_PATH` | text | Loads org-managed settings from a custom path, overriding user-level config. |
 | `CLAUDE_CODE_MARKETPLACE_NAME` | text | — |
 | `CLAUDE_CODE_MARKETPLACE_URL` | text | — |
-| `CLAUDE_CODE_MARL_SORREL` 🆕 | text | — |
-| `CLAUDE_CODE_MARL_SORREL_UNTIL` 🆕 | text | — |
+| `CLAUDE_CODE_MARL_SORREL` | text | — |
+| `CLAUDE_CODE_MARL_SORREL_UNTIL` | text | — |
 | `CLAUDE_CODE_MAX_TURNS` | number | Caps the maximum number of agentic turns before the session halts. |
 | `CLAUDE_CODE_MESSAGES_PROMPT_CACHE_TTL` | number | — |
 | `CLAUDE_CODE_METRICS_ENDPOINT` | text | Reroutes usage and telemetry metrics to a custom endpoint URL. |
@@ -978,7 +986,7 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_OVERLOADED_RETRY_BASE_DELAY_MS` | number | — |
 | `CLAUDE_CODE_OVERLOADED_RETRY_MAX_DELAY_MS` | number | — |
 | `CLAUDE_CODE_OVERLOADED_RETRY_MAX_WAIT_MS` | number | — |
-| `CLAUDE_CODE_OWNER_TYPING_WAKE_AT` 🆕 | text | — |
+| `CLAUDE_CODE_OWNER_TYPING_WAKE_AT` | text | — |
 | `CLAUDE_CODE_PACKAGE_MANAGER_AUTO_UPDATE` | text | Enables automatic Claude Code self-update via Homebrew or winget. |
 | `CLAUDE_CODE_PARKED_PERMISSION_WAIT_MS` | number | Controls how long parked permission requests wait before proceeding, in milliseconds. |
 | `CLAUDE_CODE_PARKED_RUN_BEFORE_CLEAR` | text | — |
@@ -1018,14 +1026,14 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_REFUSAL_FALLBACK_CATCH_ALL` | text | Enables catch-all fallback-model rerouting when the API refuses a request. |
 | `CLAUDE_CODE_RELAUNCH_` | text | — |
 | `CLAUDE_CODE_RELAUNCH_BYPASS_SWITCH` | text | — |
-| `CLAUDE_CODE_RELAUNCH_FOLDERS_LEFT_OUT` 🆕 | text | — |
+| `CLAUDE_CODE_RELAUNCH_FOLDERS_LEFT_OUT` | text | — |
 | `CLAUDE_CODE_RELAUNCH_HOME_TRUST` | text | — |
 | `CLAUDE_CODE_RELAUNCH_PROACTIVITY_` | text | — |
 | `CLAUDE_CODE_RELAUNCH_PROACTIVITY_BASELINE` | text | — |
 | `CLAUDE_CODE_RELAUNCH_PROACTIVITY_EVER_ON` | text | — |
 | `CLAUDE_CODE_RELAUNCH_PROACTIVITY_LEVEL` | text | — |
 | `CLAUDE_CODE_RELAUNCH_SEAT_LAUNCH` | text | — |
-| `CLAUDE_CODE_RELOAD_LOCAL_NETWORK_RULES` 🆕 | text | — |
+| `CLAUDE_CODE_RELOAD_LOCAL_NETWORK_RULES` | text | — |
 | `CLAUDE_CODE_REMOVE_PROMPT_STRINGS` | text | — |
 | `CLAUDE_CODE_REPL` | text | Forces REPL mode on or off, overriding the GrowthBook feature-flag default. |
 | `CLAUDE_CODE_REPLY_GATE_POLICY` | text | — |
@@ -1084,8 +1092,11 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_SPAWNED_BY_SERVER` | text | — |
 | `CLAUDE_CODE_SPEND_PROJECT` | text | — |
 | `CLAUDE_CODE_STARTER_MAY_HOLD_CONNECTOR_FILE` | text | — |
+| `CLAUDE_CODE_STARTER_READS_FOLDER_SETTINGS` 🆕 | text | — |
+| `CLAUDE_CODE_STARTER_SAVES_NOTHING` 🆕 | text | — |
 | `CLAUDE_CODE_STARTUP_FAILURE_RESULTS` | text | — |
 | `CLAUDE_CODE_STELLAR_DRIFT` | text | — |
+| `CLAUDE_CODE_STOP_HOLD_SECONDS` 🆕 | text | — |
 | `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` | text | Raises the maximum number of times a stop hook can block turn completion. |
 | `CLAUDE_CODE_STREAM_EVENT_HOLD_MS` | number | — |
 | `CLAUDE_CODE_STREAM_EVENT_MAX_LINE_BYTES` | number | — |
@@ -1133,7 +1144,7 @@ Generated from Claude Code **v2.1.336** — 1069 flags across 18 categories.
 | `CLAUDE_CODE_ULTRAREVIEW_REVIEW_MD_FILE` | text | — |
 | `CLAUDE_CODE_UNWATCHED_REPLY_HOLD_MS` | number | — |
 | `CLAUDE_CODE_UPFRONT_TOOLS` | text | — |
-| `CLAUDE_CODE_UPLOADS_KEPT_IN` 🆕 | text | — |
+| `CLAUDE_CODE_UPLOADS_KEPT_IN` | text | — |
 | `CLAUDE_CODE_USE_` | text | — |
 | `CLAUDE_CODE_USE_ANTHROPIC_GOOGLE_CLOUD` | text | Reroutes model traffic through Anthropic models on Google Cloud instead of the direct API. |
 | `CLAUDE_CODE_USE_GATEWAY` | text | Routes inference traffic through an Anthropic LLM gateway instead of the direct API. |
@@ -1226,6 +1237,9 @@ These flags were present in earlier versions but have been removed.
 | `CLAUDE_CODE_ARTIFACT_OPEN_ACTIONK` | 2.1.293 |
 | `CLAUDE_CODE_ARTIFACT_OPEN_ACTIONY` | 2.1.310 |
 | `CLAUDE_CODE_ARTIFACT_PINK` | 2.1.310 |
+| `CLAUDE_CODE_ARTIFACT_PREVIEW` | 2.1.337 |
+| `CLAUDE_CODE_ARTIFACT_PREVIEW_EMULATOR` | 2.1.337 |
+| `CLAUDE_CODE_ARTIFACT_ROOM` | 2.1.337 |
 | `CLAUDE_CODE_ARTIFACT_TEXT_VARIANT` | 2.1.296 |
 | `CLAUDE_CODE_ARTIFACTR` | 2.1.295 |
 | `CLAUDE_CODE_ASSUME_FIRST_PARTY_BASE_URLB` | 2.1.287 |
