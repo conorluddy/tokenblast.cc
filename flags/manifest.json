@@ -1,5 +1,5 @@
 {
-  "latest": "2.1.353",
+  "latest": "2.1.355",
   "snapshots": [
     {
       "version": "2.1.107",
@@ -1709,6 +1709,16 @@
       "totalFlags": 418,
       "added": 11,
       "removed": 12,
+      "notes": "Auto-generated snapshot"
+    },
+    {
+      "version": "2.1.355",
+      "file": "2.1.355.json",
+      "date": "2026-12-22",
+      "claudeCodeVersion": "2.1.355",
+      "totalFlags": 421,
+      "added": 16,
+      "removed": 13,
       "notes": "Auto-generated snapshot"
     }
   ]
